@@ -27,7 +27,6 @@ export class GameEngine {
   private frightenedTimer: number = 0;
   private frightenedDuration: number = 8000;
   private ghostEatenScore: number = 200;
-  private keyState: { [key: string]: boolean } = {};
   private directionQueue: { x: number; y: number } | null = null;
   private maze: number[][];
   private totalDots: number = 0;
@@ -36,6 +35,10 @@ export class GameEngine {
   private readyTimer: number = 0;
   private isReady: boolean = false;
 
+  // Bound event handlers stored so we can remove them
+  private _keyDown: (e: KeyboardEvent) => void;
+  private _keyUp: (e: KeyboardEvent) => void;
+
   constructor(canvas: HTMLCanvasElement, callbacks: GameCallbacks) {
     this.canvas = canvas;
     const ctx = canvas.getContext('2d');
@@ -43,9 +46,13 @@ export class GameEngine {
     this.ctx = ctx;
     this.callbacks = callbacks;
     this.maze = MAZE_LAYOUT.map(row => [...row]);
-    this.pacman = new Pacman(13.5 * CELL_SIZE, 23 * CELL_SIZE + CELL_SIZE / 2);
+    this.pacman = new Pacman(13.5 * CELL_SIZE, 23 * CELL_SIZE);
     this.initDots();
     this.initGhosts();
+
+    // Create bound handlers
+    this._keyDown = (e: KeyboardEvent) => this.handleKeyDown(e);
+    this._keyUp = (e: KeyboardEvent) => this.handleKeyUp(e);
     this.setupKeyListeners();
     this.drawIdleScreen();
   }
@@ -57,10 +64,20 @@ export class GameEngine {
     for (let row = 0; row < ROWS; row++) {
       for (let col = 0; col < COLS; col++) {
         if (this.maze[row][col] === 2) {
-          this.dots.push({ x: col * CELL_SIZE + CELL_SIZE / 2, y: row * CELL_SIZE + CELL_SIZE / 2, eaten: false, isPower: false });
+          this.dots.push({
+            x: col * CELL_SIZE + CELL_SIZE / 2,
+            y: row * CELL_SIZE + CELL_SIZE / 2,
+            eaten: false,
+            isPower: false,
+          });
           this.totalDots++;
         } else if (this.maze[row][col] === 3) {
-          this.dots.push({ x: col * CELL_SIZE + CELL_SIZE / 2, y: row * CELL_SIZE + CELL_SIZE / 2, eaten: false, isPower: true });
+          this.dots.push({
+            x: col * CELL_SIZE + CELL_SIZE / 2,
+            y: row * CELL_SIZE + CELL_SIZE / 2,
+            eaten: false,
+            isPower: true,
+          });
           this.totalDots++;
         }
       }
@@ -70,43 +87,48 @@ export class GameEngine {
   private initGhosts() {
     const ghostConfigs = [
       { x: 13.5 * CELL_SIZE, y: 11 * CELL_SIZE + CELL_SIZE / 2, color: '#FF0000', name: 'blinky' },
-      { x: 11.5 * CELL_SIZE, y: 14 * CELL_SIZE + CELL_SIZE / 2, color: '#FFB8FF', name: 'pinky' },
-      { x: 13.5 * CELL_SIZE, y: 14 * CELL_SIZE + CELL_SIZE / 2, color: '#00FFFF', name: 'inky' },
-      { x: 15.5 * CELL_SIZE, y: 14 * CELL_SIZE + CELL_SIZE / 2, color: '#FFB852', name: 'clyde' },
+      { x: 11.5 * CELL_SIZE, y: 14 * CELL_SIZE,                  color: '#FFB8FF', name: 'pinky'  },
+      { x: 13.5 * CELL_SIZE, y: 14 * CELL_SIZE,                  color: '#00FFFF', name: 'inky'   },
+      { x: 15.5 * CELL_SIZE, y: 14 * CELL_SIZE,                  color: '#FFB852', name: 'clyde'  },
     ];
-    this.ghosts = ghostConfigs.map(cfg => new Ghost(cfg.x, cfg.y, cfg.color, cfg.name, this.maze));
+    this.ghosts = ghostConfigs.map(
+      cfg => new Ghost(cfg.x, cfg.y, cfg.color, cfg.name, this.maze)
+    );
+  }
+
+  private handleKeyDown(e: KeyboardEvent) {
+    const movementKeys = [
+      'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+      'w', 'a', 's', 'd', 'W', 'A', 'S', 'D',
+    ];
+    if (movementKeys.includes(e.key)) {
+      e.preventDefault();
+      const dir = this.keyToDir(e.key);
+      if (dir) this.directionQueue = dir;
+    }
+    if (e.key === 'p' || e.key === 'P') {
+      if (this.state === 'playing' || this.state === 'paused') this.togglePause();
+    }
+    if (e.key === 'r' || e.key === 'R') {
+      if (this.state !== 'idle') this.restartGame();
+    }
+  }
+
+  private handleKeyUp(_e: KeyboardEvent) {
+    // nothing needed
   }
 
   private setupKeyListeners() {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      this.keyState[e.key] = true;
-      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd', 'W', 'A', 'S', 'D'].includes(e.key)) {
-        e.preventDefault();
-        const dir = this.keyToDir(e.key);
-        if (dir) this.directionQueue = dir;
-      }
-      if (e.key === 'p' || e.key === 'P') {
-        if (this.state === 'playing' || this.state === 'paused') this.togglePause();
-      }
-      if (e.key === 'r' || e.key === 'R') {
-        if (this.state !== 'idle') this.restartGame();
-      }
-    };
-    const handleKeyUp = (e: KeyboardEvent) => {
-      this.keyState[e.key] = false;
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('keyup', handleKeyUp);
-    (this as unknown as { _keyDown: (e: KeyboardEvent) => void })._keyDown = handleKeyDown;
-    (this as unknown as { _keyUp: (e: KeyboardEvent) => void })._keyUp = handleKeyUp;
+    window.addEventListener('keydown', this._keyDown);
+    window.addEventListener('keyup', this._keyUp);
   }
 
   private keyToDir(key: string): { x: number; y: number } | null {
     switch (key) {
-      case 'ArrowUp': case 'w': case 'W': return { x: 0, y: -1 };
-      case 'ArrowDown': case 's': case 'S': return { x: 0, y: 1 };
-      case 'ArrowLeft': case 'a': case 'A': return { x: -1, y: 0 };
-      case 'ArrowRight': case 'd': case 'D': return { x: 1, y: 0 };
+      case 'ArrowUp':    case 'w': case 'W': return { x:  0, y: -1 };
+      case 'ArrowDown':  case 's': case 'S': return { x:  0, y:  1 };
+      case 'ArrowLeft':  case 'a': case 'A': return { x: -1, y:  0 };
+      case 'ArrowRight': case 'd': case 'D': return { x:  1, y:  0 };
       default: return null;
     }
   }
@@ -144,7 +166,7 @@ export class GameEngine {
     this.callbacks.onLivesChange(3);
     this.callbacks.onLevelChange(1);
     this.maze = MAZE_LAYOUT.map(row => [...row]);
-    this.pacman = new Pacman(13.5 * CELL_SIZE, 23 * CELL_SIZE + CELL_SIZE / 2);
+    this.pacman = new Pacman(13.5 * CELL_SIZE, 23 * CELL_SIZE);
     this.initDots();
     this.initGhosts();
     this.state = 'playing';
@@ -176,26 +198,31 @@ export class GameEngine {
       this.frightenedTimer -= delta;
       if (this.frightenedTimer <= 0) {
         this.frightenedTimer = 0;
-        this.ghosts.forEach(g => { if (g.mode === 'frightened') g.mode = 'chase'; });
+        this.ghosts.forEach(g => {
+          if (g.mode === 'frightened') g.mode = 'chase';
+        });
       }
     }
 
+    // Apply queued direction to pacman
     if (this.directionQueue) {
       this.pacman.setDesiredDirection(this.directionQueue.x, this.directionQueue.y);
+      // Keep the queue so pacman can turn as soon as possible
     }
 
     this.pacman.update(delta, this.maze);
 
     // Wrap around tunnel
-    if (this.pacman.x < 0) this.pacman.x = COLS * CELL_SIZE;
-    if (this.pacman.x > COLS * CELL_SIZE) this.pacman.x = 0;
+    const totalWidth = COLS * CELL_SIZE;
+    if (this.pacman.x < -CELL_SIZE) this.pacman.x = totalWidth - 1;
+    if (this.pacman.x > totalWidth) this.pacman.x = 0;
 
     // Check dot collisions
     for (const dot of this.dots) {
       if (dot.eaten) continue;
       const dx = this.pacman.x - dot.x;
       const dy = this.pacman.y - dot.y;
-      if (Math.sqrt(dx * dx + dy * dy) < CELL_SIZE * 0.6) {
+      if (dx * dx + dy * dy < (CELL_SIZE * 0.6) ** 2) {
         dot.eaten = true;
         this.dotsEaten++;
         if (dot.isPower) {
@@ -223,19 +250,16 @@ export class GameEngine {
     }
 
     // Update ghosts
-    this.ghosts.forEach(ghost => {
+    for (const ghost of this.ghosts) {
       ghost.update(delta, this.maze, this.pacman.x, this.pacman.y);
-      // Wrap
-      if (ghost.x < 0) ghost.x = COLS * CELL_SIZE;
-      if (ghost.x > COLS * CELL_SIZE) ghost.x = 0;
-    });
+    }
 
     // Check ghost collisions
     for (const ghost of this.ghosts) {
       const dx = this.pacman.x - ghost.x;
       const dy = this.pacman.y - ghost.y;
       const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < CELL_SIZE * 0.8) {
+      if (dist < CELL_SIZE * 0.85) {
         if (ghost.mode === 'frightened') {
           ghost.mode = 'eaten';
           this.score += this.ghostEatenScore;
@@ -251,6 +275,7 @@ export class GameEngine {
             return;
           } else {
             this.resetPositions();
+            return;
           }
         }
       }
@@ -260,7 +285,7 @@ export class GameEngine {
   }
 
   private resetPositions() {
-    this.pacman = new Pacman(13.5 * CELL_SIZE, 23 * CELL_SIZE + CELL_SIZE / 2);
+    this.pacman = new Pacman(13.5 * CELL_SIZE, 23 * CELL_SIZE);
     this.directionQueue = null;
     this.isReady = true;
     this.readyTimer = 2000;
@@ -302,20 +327,21 @@ export class GameEngine {
         if (cell === 1) {
           const x = col * CELL_SIZE;
           const y = row * CELL_SIZE;
-          // Draw wall with gradient
           ctx.fillStyle = '#1a1aff';
           ctx.fillRect(x, y, CELL_SIZE, CELL_SIZE);
-          // Inner wall
           ctx.fillStyle = '#0000aa';
           ctx.fillRect(x + 1, y + 1, CELL_SIZE - 2, CELL_SIZE - 2);
-          // Blue glow on edges
           ctx.strokeStyle = '#4444ff';
           ctx.lineWidth = 1;
           ctx.strokeRect(x + 0.5, y + 0.5, CELL_SIZE - 1, CELL_SIZE - 1);
         } else if (cell === 4) {
-          // Ghost house door
           ctx.fillStyle = '#FFB8FF';
-          ctx.fillRect(col * CELL_SIZE, row * CELL_SIZE + CELL_SIZE * 0.4, CELL_SIZE, CELL_SIZE * 0.2);
+          ctx.fillRect(
+            col * CELL_SIZE,
+            row * CELL_SIZE + CELL_SIZE * 0.4,
+            CELL_SIZE,
+            CELL_SIZE * 0.2
+          );
         }
       }
     }
@@ -350,16 +376,15 @@ export class GameEngine {
     const p = this.pacman;
     const mouthAngle = Math.abs(Math.sin(p.animFrame * 0.2)) * 0.4;
     let rotation = 0;
-    if (p.direction.x === 1) rotation = 0;
+    if (p.direction.x === 1)       rotation = 0;
     else if (p.direction.x === -1) rotation = Math.PI;
     else if (p.direction.y === -1) rotation = -Math.PI / 2;
-    else if (p.direction.y === 1) rotation = Math.PI / 2;
+    else if (p.direction.y === 1)  rotation = Math.PI / 2;
 
     ctx.save();
     ctx.translate(p.x, p.y);
     ctx.rotate(rotation);
 
-    // Pacman body
     const gradient = ctx.createRadialGradient(-2, -2, 1, 0, 0, CELL_SIZE * 0.48);
     gradient.addColorStop(0, '#ffffa0');
     gradient.addColorStop(0.6, '#ffcc00');
@@ -371,7 +396,6 @@ export class GameEngine {
     ctx.closePath();
     ctx.fill();
 
-    // Eye
     ctx.fillStyle = '#000';
     ctx.beginPath();
     ctx.arc(CELL_SIZE * 0.1, -CELL_SIZE * 0.25, CELL_SIZE * 0.07, 0, Math.PI * 2);
@@ -406,7 +430,6 @@ export class GameEngine {
       eyeColor = '#ff0000';
       pupilColor = '#ff0000';
     } else if (ghost.mode === 'eaten') {
-      // Draw only eyes
       ctx.save();
       ctx.translate(x, y);
       this.drawGhostEyes(ctx, r, '#fff', '#00f');
@@ -417,7 +440,6 @@ export class GameEngine {
     ctx.save();
     ctx.translate(x, y);
 
-    // Ghost body
     const gradient = ctx.createRadialGradient(-r * 0.3, -r * 0.3, 0, 0, 0, r * 1.2);
     gradient.addColorStop(0, this.lightenColor(bodyColor, 40));
     gradient.addColorStop(1, bodyColor);
@@ -425,7 +447,6 @@ export class GameEngine {
 
     ctx.beginPath();
     ctx.arc(0, -r * 0.1, r, Math.PI, 0);
-    // Skirt
     const skirtSegments = 4;
     const skirtWidth = (r * 2) / skirtSegments;
     const baseY = r * 0.9;
@@ -445,7 +466,12 @@ export class GameEngine {
     ctx.restore();
   }
 
-  private drawGhostEyes(ctx: CanvasRenderingContext2D, r: number, eyeColor: string, pupilColor: string) {
+  private drawGhostEyes(
+    ctx: CanvasRenderingContext2D,
+    r: number,
+    eyeColor: string,
+    pupilColor: string
+  ) {
     const eyeRadius = r * 0.28;
     const pupilRadius = r * 0.15;
     // Left eye
@@ -478,8 +504,7 @@ export class GameEngine {
 
   destroy() {
     cancelAnimationFrame(this.animationId);
-    const self = this as unknown as { _keyDown: (e: KeyboardEvent) => void; _keyUp: (e: KeyboardEvent) => void };
-    if (self._keyDown) window.removeEventListener('keydown', self._keyDown);
-    if (self._keyUp) window.removeEventListener('keyup', self._keyUp);
+    window.removeEventListener('keydown', this._keyDown);
+    window.removeEventListener('keyup', this._keyUp);
   }
 }

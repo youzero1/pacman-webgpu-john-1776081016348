@@ -11,8 +11,8 @@ export class Pacman {
   constructor(x: number, y: number) {
     this.x = x;
     this.y = y;
-    this.direction = { x: 1, y: 0 };
-    this.desiredDirection = { x: 1, y: 0 };
+    this.direction = { x: 0, y: 0 };
+    this.desiredDirection = { x: 0, y: 0 };
     this.speed = 120; // pixels per second
     this.animFrame = 0;
   }
@@ -25,31 +25,57 @@ export class Pacman {
     const dt = delta / 1000;
     this.animFrame += delta * 0.15;
 
-    // Try desired direction first
-    if (this.desiredDirection.x !== this.direction.x || this.desiredDirection.y !== this.direction.y) {
-      if (this.canMove(this.desiredDirection, maze)) {
+    // Try to switch to desired direction if it's passable
+    if (
+      (this.desiredDirection.x !== 0 || this.desiredDirection.y !== 0) &&
+      (this.desiredDirection.x !== this.direction.x || this.desiredDirection.y !== this.direction.y)
+    ) {
+      if (this.canTurn(this.desiredDirection, maze)) {
         this.direction = { ...this.desiredDirection };
       }
     }
 
-    // Move in current direction
-    if (this.canMove(this.direction, maze)) {
-      this.x += this.direction.x * this.speed * dt;
-      this.y += this.direction.y * this.speed * dt;
-    } else {
-      // Snap to grid
-      this.snapToGrid();
+    // Move in current direction if possible
+    if (this.direction.x !== 0 || this.direction.y !== 0) {
+      const newX = this.x + this.direction.x * this.speed * dt;
+      const newY = this.y + this.direction.y * this.speed * dt;
+
+      if (this.isFreeAt(newX, newY, maze)) {
+        this.x = newX;
+        this.y = newY;
+      } else {
+        // Snap to nearest grid center so we don't get stuck mid-cell
+        this.snapToGrid(this.direction);
+      }
     }
   }
 
-  private canMove(dir: { x: number; y: number }, maze: number[][]): boolean {
-    const nextX = this.x + dir.x * this.speed * 0.05;
-    const nextY = this.y + dir.y * this.speed * 0.05;
-    return this.isFreeAt(nextX, nextY, maze);
+  // canTurn: we can switch directions only when we are close enough to a grid center
+  private canTurn(dir: { x: number; y: number }, maze: number[][]): boolean {
+    // Find nearest grid center
+    const col = Math.round(this.x / CELL_SIZE);
+    const row = Math.round(this.y / CELL_SIZE);
+    const centerX = col * CELL_SIZE;
+    const centerY = row * CELL_SIZE;
+
+    // Allow turning only within a tolerance of the center
+    const tolerance = CELL_SIZE * 0.45;
+    if (Math.abs(this.x - centerX) > tolerance || Math.abs(this.y - centerY) > tolerance) {
+      return false;
+    }
+
+    // Check if the target cell in the desired direction is free
+    const targetCol = col + dir.x;
+    const targetRow = row + dir.y;
+    if (targetRow < 0 || targetRow >= ROWS || targetCol < 0 || targetCol >= COLS) {
+      // Tunnel rows — allow
+      return true;
+    }
+    return maze[targetRow][targetCol] !== 1;
   }
 
   private isFreeAt(x: number, y: number, maze: number[][]): boolean {
-    const margin = CELL_SIZE * 0.45;
+    const margin = CELL_SIZE * 0.4;
     const checkPoints = [
       { x: x - margin, y: y - margin },
       { x: x + margin, y: y - margin },
@@ -57,24 +83,25 @@ export class Pacman {
       { x: x + margin, y: y + margin },
     ];
     for (const pt of checkPoints) {
-      const col = Math.floor(pt.x / CELL_SIZE);
+      // Handle horizontal tunnel wrap
+      const px = ((pt.x % (COLS * CELL_SIZE)) + COLS * CELL_SIZE) % (COLS * CELL_SIZE);
+      const col = Math.floor(px / CELL_SIZE);
       const row = Math.floor(pt.y / CELL_SIZE);
-      if (row < 0 || row >= ROWS || col < 0 || col >= COLS) {
-        // Allow tunnel
-        if (row >= 0 && row < ROWS) continue;
-        return false;
-      }
+      if (row < 0 || row >= ROWS) return false;
+      if (col < 0 || col >= COLS) return false;
       if (maze[row][col] === 1) return false;
     }
     return true;
   }
 
-  private snapToGrid() {
-    const col = Math.round(this.x / CELL_SIZE);
-    const row = Math.round(this.y / CELL_SIZE);
-    if (this.direction.x !== 0) {
+  private snapToGrid(dir: { x: number; y: number }) {
+    if (dir.x !== 0) {
+      // Moving horizontally — snap Y to nearest row center
+      const row = Math.round(this.y / CELL_SIZE);
       this.y = row * CELL_SIZE;
-    } else if (this.direction.y !== 0) {
+    } else if (dir.y !== 0) {
+      // Moving vertically — snap X to nearest col center
+      const col = Math.round(this.x / CELL_SIZE);
       this.x = col * CELL_SIZE;
     }
   }

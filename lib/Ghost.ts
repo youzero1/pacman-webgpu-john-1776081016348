@@ -11,13 +11,14 @@ export class Ghost {
   mode: GhostMode;
   speed: number;
   private maze: number[][];
-  private moveTimer: number = 0;
   private scatterTimer: number = 0;
   private scatterDuration: number = 7000;
   private chaseDuration: number = 20000;
   private inHouse: boolean;
   private houseTimer: number;
   private houseDelay: number;
+  // Sub-pixel accumulator for smooth movement
+  private accumulator: number = 0;
 
   constructor(x: number, y: number, color: string, name: string, maze: number[][]) {
     this.x = x;
@@ -27,7 +28,7 @@ export class Ghost {
     this.maze = maze;
     this.direction = { x: 0, y: -1 };
     this.mode = 'scatter';
-    this.speed = 100;
+    this.speed = 80; // pixels per second
     this.inHouse = name !== 'blinky';
     this.houseDelay = name === 'pinky' ? 2000 : name === 'inky' ? 4000 : name === 'clyde' ? 6000 : 0;
     this.houseTimer = 0;
@@ -40,27 +41,31 @@ export class Ghost {
       this.houseTimer += delta;
       if (this.houseTimer >= this.houseDelay) {
         this.inHouse = false;
-        // Move to exit
+        // Teleport to just above ghost house exit
         this.x = 13.5 * CELL_SIZE;
         this.y = 11 * CELL_SIZE + CELL_SIZE / 2;
+        this.direction = { x: 0, y: -1 };
       } else {
         // Bounce in house
-        this.y += (Math.sin(this.houseTimer * 0.003) * 0.5);
+        this.y += Math.sin(this.houseTimer * 0.003) * 0.5;
         return;
       }
     }
 
     if (this.mode === 'eaten') {
-      this.speed = 200;
-      // Return to ghost house
+      this.speed = 160;
+      // Return to ghost house by moving toward home
       const homeX = 13.5 * CELL_SIZE;
       const homeY = 14 * CELL_SIZE + CELL_SIZE / 2;
       const dx = homeX - this.x;
       const dy = homeY - this.y;
       const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < 5) {
+      if (dist < 4) {
+        this.x = homeX;
+        this.y = homeY;
         this.mode = 'scatter';
-        this.speed = 100;
+        this.speed = 80;
+        this.direction = { x: 0, y: -1 };
         return;
       }
       this.x += (dx / dist) * this.speed * (delta / 1000);
@@ -68,54 +73,71 @@ export class Ghost {
       return;
     }
 
+    // Speed based on mode
     if (this.mode === 'frightened') {
-      this.speed = 60;
+      this.speed = 50;
     } else {
-      this.speed = 100;
+      this.speed = 80;
     }
 
-    this.scatterTimer += delta;
-    if (this.mode === 'scatter' && this.scatterTimer > this.scatterDuration) {
-      this.mode = 'chase';
-      this.scatterTimer = 0;
-    } else if (this.mode === 'chase' && this.scatterTimer > this.chaseDuration) {
-      this.mode = 'scatter';
-      this.scatterTimer = 0;
+    // Mode switching (scatter <-> chase)
+    if (this.mode === 'scatter' || this.mode === 'chase') {
+      this.scatterTimer += delta;
+      if (this.mode === 'scatter' && this.scatterTimer > this.scatterDuration) {
+        this.mode = 'chase';
+        this.scatterTimer = 0;
+      } else if (this.mode === 'chase' && this.scatterTimer > this.chaseDuration) {
+        this.mode = 'scatter';
+        this.scatterTimer = 0;
+      }
     }
 
-    this.moveTimer += delta;
-    const moveInterval = 1000 / (this.speed / CELL_SIZE);
-    if (this.moveTimer < moveInterval) return;
-    this.moveTimer -= moveInterval;
+    // Accumulate movement distance
+    this.accumulator += this.speed * (delta / 1000);
 
-    // Choose next direction at intersections
+    // Move one cell at a time when accumulator >= CELL_SIZE
+    while (this.accumulator >= CELL_SIZE) {
+      this.accumulator -= CELL_SIZE;
+      this.moveOneCell(pacX, pacY);
+    }
+  }
+
+  private moveOneCell(pacX: number, pacY: number) {
+    // Current grid position (ghosts are always snapped to grid in this model)
     const col = Math.round(this.x / CELL_SIZE);
     const row = Math.round(this.y / CELL_SIZE);
 
-    // Snap to grid center
-    const snapX = col * CELL_SIZE;
-    const snapY = row * CELL_SIZE;
-    const distFromCenter = Math.abs(this.x - snapX) + Math.abs(this.y - snapY);
+    // Choose direction at this cell
+    const nextDir = this.chooseDirection(row, col, pacX, pacY);
+    this.direction = nextDir;
 
-    if (distFromCenter < 4) {
-      this.x = snapX;
-      this.y = snapY;
-      const nextDir = this.chooseDirection(row, col, pacX, pacY);
-      this.direction = nextDir;
+    const newCol = col + nextDir.x;
+    const newRow = row + nextDir.y;
+
+    // Handle tunnel wrap
+    if (newRow >= 0 && newRow < ROWS) {
+      if (newCol < 0) {
+        this.x = (COLS - 1) * CELL_SIZE;
+        this.y = newRow * CELL_SIZE;
+        return;
+      }
+      if (newCol >= COLS) {
+        this.x = 0;
+        this.y = newRow * CELL_SIZE;
+        return;
+      }
     }
 
-    const nx = this.x + this.direction.x * CELL_SIZE;
-    const ny = this.y + this.direction.y * CELL_SIZE;
-    const nc = Math.round(nx / CELL_SIZE);
-    const nr = Math.round(ny / CELL_SIZE);
-
-    if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && maze[nr][nc] !== 1) {
-      this.x += this.direction.x * (this.speed * (moveInterval / 1000));
-      this.y += this.direction.y * (this.speed * (moveInterval / 1000));
-    } else {
-      const fallback = this.chooseDirection(row, col, pacX, pacY);
-      this.direction = fallback;
+    // Safety: don't move into a wall
+    if (
+      newRow >= 0 && newRow < ROWS &&
+      newCol >= 0 && newCol < COLS &&
+      this.maze[newRow][newCol] !== 1
+    ) {
+      this.x = newCol * CELL_SIZE;
+      this.y = newRow * CELL_SIZE;
     }
+    // If we can't move (shouldn't happen if chooseDirection is correct), stay put
   }
 
   private chooseDirection(row: number, col: number, pacX: number, pacY: number): { x: number; y: number } {
@@ -126,17 +148,42 @@ export class Ghost {
       { x: 1, y: 0 },
     ];
 
-    // Exclude reverse direction (unless no other option)
+    // Ghosts cannot reverse direction (unless it's the only option)
     const opposite = { x: -this.direction.x, y: -this.direction.y };
+
     const available = directions.filter(d => {
+      // Exclude reverse
       if (d.x === opposite.x && d.y === opposite.y) return false;
+
       const nr = row + d.y;
       const nc = col + d.x;
-      if (nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS) return true; // tunnel
-      return this.maze[nr][nc] !== 1 && this.maze[nr][nc] !== 4;
+
+      // Allow tunnel exits
+      if (nr >= 0 && nr < ROWS && (nc < 0 || nc >= COLS)) return true;
+
+      if (nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS) return false;
+
+      // Ghosts cannot pass through walls or the ghost door (cell type 4)
+      // except when in 'eaten' mode (handled separately)
+      const cell = this.maze[nr][nc];
+      return cell !== 1 && cell !== 4;
     });
 
-    if (available.length === 0) return opposite;
+    // If no available directions, allow reverse
+    if (available.length === 0) {
+      // Try reverse
+      const nr = row + opposite.y;
+      const nc = col + opposite.x;
+      if (
+        nr >= 0 && nr < ROWS &&
+        nc >= 0 && nc < COLS &&
+        this.maze[nr][nc] !== 1
+      ) {
+        return opposite;
+      }
+      // Truly stuck — don't move
+      return { x: 0, y: 0 };
+    }
 
     if (this.mode === 'frightened') {
       return available[Math.floor(Math.random() * available.length)];
@@ -147,12 +194,11 @@ export class Ghost {
     let targetY = pacY;
 
     if (this.mode === 'scatter') {
-      // Each ghost has a corner
       switch (this.name) {
         case 'blinky': targetX = COLS * CELL_SIZE; targetY = 0; break;
-        case 'pinky': targetX = 0; targetY = 0; break;
-        case 'inky': targetX = COLS * CELL_SIZE; targetY = ROWS * CELL_SIZE; break;
-        case 'clyde': targetX = 0; targetY = ROWS * CELL_SIZE; break;
+        case 'pinky':  targetX = 0;                targetY = 0; break;
+        case 'inky':   targetX = COLS * CELL_SIZE; targetY = ROWS * CELL_SIZE; break;
+        case 'clyde':  targetX = 0;                targetY = ROWS * CELL_SIZE; break;
       }
     }
 
@@ -162,7 +208,7 @@ export class Ghost {
     for (const d of available) {
       const nx = (col + d.x) * CELL_SIZE;
       const ny = (row + d.y) * CELL_SIZE;
-      const dist = Math.sqrt((nx - targetX) ** 2 + (ny - targetY) ** 2);
+      const dist = (nx - targetX) ** 2 + (ny - targetY) ** 2;
       if (dist < bestDist) {
         bestDist = dist;
         bestDir = d;

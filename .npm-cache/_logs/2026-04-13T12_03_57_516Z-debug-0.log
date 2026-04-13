@@ -1,0 +1,663 @@
+0 verbose cli /Users/saadali/.local/share/mise/installs/node/20.9.0/bin/node /Users/saadali/.local/share/mise/installs/node/20.9.0/lib/node_modules/npm/bin/npm-cli.js
+1 info using npm@10.1.0
+2 info using node@v20.9.0
+3 timing npm:load:whichnode Completed in 1ms
+4 timing config:load:defaults Completed in 0ms
+5 timing config:load:file:/Users/saadali/.local/share/mise/installs/node/20.9.0/lib/node_modules/npm/npmrc Completed in 1ms
+6 timing config:load:builtin Completed in 1ms
+7 timing config:load:cli Completed in 1ms
+8 timing config:load:env Completed in 0ms
+9 timing config:load:file:/Users/saadali/tmp/pacman-webgpu-john-1776081247613/.npmrc Completed in 0ms
+10 timing config:load:project Completed in 1ms
+11 timing config:load:file:/Users/saadali/.npmrc Completed in 0ms
+12 timing config:load:user Completed in 0ms
+13 timing config:load:file:/Users/saadali/.local/share/mise/installs/node/20.9.0/etc/npmrc Completed in 0ms
+14 timing config:load:global Completed in 0ms
+15 timing config:load:setEnvs Completed in 1ms
+16 timing config:load Completed in 4ms
+17 timing npm:load:configload Completed in 4ms
+18 timing config:load:flatten Completed in 1ms
+19 timing npm:load:mkdirpcache Completed in 0ms
+20 timing npm:load:mkdirplogs Completed in 0ms
+21 verbose title npm install
+22 verbose argv "install"
+23 timing npm:load:setTitle Completed in 5ms
+24 timing npm:load:display Completed in 0ms
+25 verbose logfile logs-max:10 dir:/Users/saadali/tmp/pacman-webgpu-john-1776081247613/.npm-cache/_logs/2026-04-13T12_03_57_516Z-
+26 verbose logfile /Users/saadali/tmp/pacman-webgpu-john-1776081247613/.npm-cache/_logs/2026-04-13T12_03_57_516Z-debug-0.log
+27 timing npm:load:logFile Completed in 3ms
+28 timing npm:load:timers Completed in 0ms
+29 timing npm:load:configScope Completed in 0ms
+30 timing npm:load Completed in 18ms
+31 timing arborist:ctor Completed in 0ms
+32 silly logfile done cleaning log files
+33 timing idealTree:init Completed in 18ms
+34 timing idealTree:userRequests Completed in 0ms
+35 silly idealTree buildDeps
+36 timing idealTree:#root Completed in 0ms
+37 timing idealTree:buildDeps Completed in 1ms
+38 timing idealTree:fixDepFlags Completed in 0ms
+39 timing idealTree Completed in 20ms
+40 timing reify:loadTrees Completed in 21ms
+41 timing reify:diffTrees Completed in 1ms
+42 silly reify moves {}
+43 timing reify:retireShallow Completed in 1ms
+44 timing reify:createSparse Completed in 3ms
+45 timing reify:loadBundles Completed in 0ms
+46 silly audit bulk request {
+46 silly audit   '@alloc/quick-lru': [ '5.2.0' ],
+46 silly audit   '@jridgewell/gen-mapping': [ '0.3.13' ],
+46 silly audit   '@jridgewell/resolve-uri': [ '3.1.2' ],
+46 silly audit   '@jridgewell/sourcemap-codec': [ '1.5.5' ],
+46 silly audit   '@jridgewell/trace-mapping': [ '0.3.31' ],
+46 silly audit   '@next/env': [ '14.2.5' ],
+46 silly audit   '@next/swc-darwin-arm64': [ '14.2.5' ],
+46 silly audit   '@next/swc-darwin-x64': [ '14.2.5' ],
+46 silly audit   '@next/swc-linux-arm64-gnu': [ '14.2.5' ],
+46 silly audit   '@next/swc-linux-arm64-musl': [ '14.2.5' ],
+46 silly audit   '@next/swc-linux-x64-gnu': [ '14.2.5' ],
+46 silly audit   '@next/swc-linux-x64-musl': [ '14.2.5' ],
+46 silly audit   '@next/swc-win32-arm64-msvc': [ '14.2.5' ],
+46 silly audit   '@next/swc-win32-ia32-msvc': [ '14.2.5' ],
+46 silly audit   '@next/swc-win32-x64-msvc': [ '14.2.5' ],
+46 silly audit   '@nodelib/fs.scandir': [ '2.1.5' ],
+46 silly audit   '@nodelib/fs.stat': [ '2.0.5' ],
+46 silly audit   '@nodelib/fs.walk': [ '1.2.8' ],
+46 silly audit   '@swc/counter': [ '0.1.3' ],
+46 silly audit   '@swc/helpers': [ '0.5.5' ],
+46 silly audit   '@types/node': [ '20.19.39' ],
+46 silly audit   '@types/prop-types': [ '15.7.15' ],
+46 silly audit   '@types/react': [ '18.3.28' ],
+46 silly audit   '@types/react-dom': [ '18.3.7' ],
+46 silly audit   'any-promise': [ '1.3.0' ],
+46 silly audit   anymatch: [ '3.1.3' ],
+46 silly audit   arg: [ '5.0.2' ],
+46 silly audit   autoprefixer: [ '10.4.27' ],
+46 silly audit   'baseline-browser-mapping': [ '2.10.18' ],
+46 silly audit   'binary-extensions': [ '2.3.0' ],
+46 silly audit   braces: [ '3.0.3' ],
+46 silly audit   browserslist: [ '4.28.2' ],
+46 silly audit   busboy: [ '1.6.0' ],
+46 silly audit   'camelcase-css': [ '2.0.1' ],
+46 silly audit   'caniuse-lite': [ '1.0.30001787' ],
+46 silly audit   chokidar: [ '3.6.0' ],
+46 silly audit   'glob-parent': [ '5.1.2', '6.0.2' ],
+46 silly audit   'client-only': [ '0.0.1' ],
+46 silly audit   commander: [ '4.1.1' ],
+46 silly audit   cssesc: [ '3.0.0' ],
+46 silly audit   csstype: [ '3.2.3' ],
+46 silly audit   didyoumean: [ '1.2.2' ],
+46 silly audit   dlv: [ '1.1.3' ],
+46 silly audit   'electron-to-chromium': [ '1.5.335' ],
+46 silly audit   'es-errors': [ '1.3.0' ],
+46 silly audit   escalade: [ '3.2.0' ],
+46 silly audit   'fast-glob': [ '3.3.3' ],
+46 silly audit   fastq: [ '1.20.1' ],
+46 silly audit   'fill-range': [ '7.1.1' ],
+46 silly audit   'fraction.js': [ '5.3.4' ],
+46 silly audit   fsevents: [ '2.3.3' ],
+46 silly audit   'function-bind': [ '1.1.2' ],
+46 silly audit   'graceful-fs': [ '4.2.11' ],
+46 silly audit   hasown: [ '2.0.2' ],
+46 silly audit   'is-binary-path': [ '2.1.0' ],
+46 silly audit   'is-core-module': [ '2.16.1' ],
+46 silly audit   'is-extglob': [ '2.1.1' ],
+46 silly audit   'is-glob': [ '4.0.3' ],
+46 silly audit   'is-number': [ '7.0.0' ],
+46 silly audit   jiti: [ '1.21.7' ],
+46 silly audit   'js-tokens': [ '4.0.0' ],
+46 silly audit   lilconfig: [ '3.1.3' ],
+46 silly audit   'lines-and-columns': [ '1.2.4' ],
+46 silly audit   'loose-envify': [ '1.4.0' ],
+46 silly audit   merge2: [ '1.4.1' ],
+46 silly audit   micromatch: [ '4.0.8' ],
+46 silly audit   mz: [ '2.7.0' ],
+46 silly audit   nanoid: [ '3.3.11' ],
+46 silly audit   next: [ '14.2.5' ],
+46 silly audit   postcss: [ '8.4.31', '8.5.9' ],
+46 silly audit   'node-releases': [ '2.0.37' ],
+46 silly audit   'normalize-path': [ '3.0.0' ],
+46 silly audit   'object-assign': [ '4.1.1' ],
+46 silly audit   'object-hash': [ '3.0.0' ],
+46 silly audit   'path-parse': [ '1.0.7' ],
+46 silly audit   picocolors: [ '1.1.1' ],
+46 silly audit   picomatch: [ '2.3.2', '4.0.4' ],
+46 silly audit   pify: [ '2.3.0' ],
+46 silly audit   pirates: [ '4.0.7' ],
+46 silly audit   'postcss-import': [ '15.1.0' ],
+46 silly audit   'postcss-js': [ '4.1.0' ],
+46 silly audit   'postcss-load-config': [ '6.0.1' ],
+46 silly audit   'postcss-nested': [ '6.2.0' ],
+46 silly audit   'postcss-selector-parser': [ '6.1.2' ],
+46 silly audit   'postcss-value-parser': [ '4.2.0' ],
+46 silly audit   'queue-microtask': [ '1.2.3' ],
+46 silly audit   react: [ '18.3.1' ],
+46 silly audit   'react-dom': [ '18.3.1' ],
+46 silly audit   'read-cache': [ '1.0.0' ],
+46 silly audit   readdirp: [ '3.6.0' ],
+46 silly audit   resolve: [ '1.22.12' ],
+46 silly audit   reusify: [ '1.1.0' ],
+46 silly audit   'run-parallel': [ '1.2.0' ],
+46 silly audit   scheduler: [ '0.23.2' ],
+46 silly audit   'source-map-js': [ '1.2.1' ],
+46 silly audit   streamsearch: [ '1.1.0' ],
+46 silly audit   'styled-jsx': [ '5.1.1' ],
+46 silly audit   sucrase: [ '3.35.1' ],
+46 silly audit   'supports-preserve-symlinks-flag': [ '1.0.0' ],
+46 silly audit   tailwindcss: [ '3.4.19' ],
+46 silly audit   thenify: [ '3.3.1' ],
+46 silly audit   'thenify-all': [ '1.6.0' ],
+46 silly audit   tinyglobby: [ '0.2.16' ],
+46 silly audit   fdir: [ '6.5.0' ],
+46 silly audit   'to-regex-range': [ '5.0.1' ],
+46 silly audit   'ts-interface-checker': [ '0.1.13' ],
+46 silly audit   tslib: [ '2.8.1' ],
+46 silly audit   typescript: [ '5.9.3' ],
+46 silly audit   'undici-types': [ '6.21.0' ],
+46 silly audit   'update-browserslist-db': [ '1.2.3' ],
+46 silly audit   'util-deprecate': [ '1.0.2' ]
+46 silly audit }
+47 verbose reify failed optional dependency /Users/saadali/tmp/pacman-webgpu-john-1776081247613/node_modules/@next/swc-win32-x64-msvc
+48 silly reify mark deleted [
+48 silly reify   '/Users/saadali/tmp/pacman-webgpu-john-1776081247613/node_modules/@next/swc-win32-x64-msvc'
+48 silly reify ]
+49 verbose reify failed optional dependency /Users/saadali/tmp/pacman-webgpu-john-1776081247613/node_modules/@next/swc-win32-ia32-msvc
+50 silly reify mark deleted [
+50 silly reify   '/Users/saadali/tmp/pacman-webgpu-john-1776081247613/node_modules/@next/swc-win32-ia32-msvc'
+50 silly reify ]
+51 verbose reify failed optional dependency /Users/saadali/tmp/pacman-webgpu-john-1776081247613/node_modules/@next/swc-win32-arm64-msvc
+52 silly reify mark deleted [
+52 silly reify   '/Users/saadali/tmp/pacman-webgpu-john-1776081247613/node_modules/@next/swc-win32-arm64-msvc'
+52 silly reify ]
+53 verbose reify failed optional dependency /Users/saadali/tmp/pacman-webgpu-john-1776081247613/node_modules/@next/swc-linux-x64-musl
+54 silly reify mark deleted [
+54 silly reify   '/Users/saadali/tmp/pacman-webgpu-john-1776081247613/node_modules/@next/swc-linux-x64-musl'
+54 silly reify ]
+55 verbose reify failed optional dependency /Users/saadali/tmp/pacman-webgpu-john-1776081247613/node_modules/@next/swc-linux-x64-gnu
+56 silly reify mark deleted [
+56 silly reify   '/Users/saadali/tmp/pacman-webgpu-john-1776081247613/node_modules/@next/swc-linux-x64-gnu'
+56 silly reify ]
+57 verbose reify failed optional dependency /Users/saadali/tmp/pacman-webgpu-john-1776081247613/node_modules/@next/swc-linux-arm64-musl
+58 silly reify mark deleted [
+58 silly reify   '/Users/saadali/tmp/pacman-webgpu-john-1776081247613/node_modules/@next/swc-linux-arm64-musl'
+58 silly reify ]
+59 verbose reify failed optional dependency /Users/saadali/tmp/pacman-webgpu-john-1776081247613/node_modules/@next/swc-linux-arm64-gnu
+60 silly reify mark deleted [
+60 silly reify   '/Users/saadali/tmp/pacman-webgpu-john-1776081247613/node_modules/@next/swc-linux-arm64-gnu'
+60 silly reify ]
+61 verbose reify failed optional dependency /Users/saadali/tmp/pacman-webgpu-john-1776081247613/node_modules/@next/swc-darwin-x64
+62 silly reify mark deleted [
+62 silly reify   '/Users/saadali/tmp/pacman-webgpu-john-1776081247613/node_modules/@next/swc-darwin-x64'
+62 silly reify ]
+63 timing reifyNode:node_modules/@next/swc-win32-x64-msvc Completed in 21ms
+64 timing reifyNode:node_modules/@next/swc-win32-ia32-msvc Completed in 21ms
+65 timing reifyNode:node_modules/@next/swc-win32-arm64-msvc Completed in 21ms
+66 timing reifyNode:node_modules/@next/swc-linux-x64-musl Completed in 21ms
+67 timing reifyNode:node_modules/@next/swc-linux-x64-gnu Completed in 21ms
+68 timing reifyNode:node_modules/@next/swc-linux-arm64-musl Completed in 21ms
+69 timing reifyNode:node_modules/@next/swc-linux-arm64-gnu Completed in 21ms
+70 timing reifyNode:node_modules/@next/swc-darwin-x64 Completed in 21ms
+71 timing reifyNode:node_modules/client-only Completed in 478ms
+72 timing reifyNode:node_modules/run-parallel Completed in 479ms
+73 timing reifyNode:node_modules/read-cache Completed in 480ms
+74 timing reifyNode:node_modules/pify Completed in 480ms
+75 timing reifyNode:node_modules/path-parse Completed in 480ms
+76 timing reifyNode:node_modules/object-assign Completed in 480ms
+77 timing reifyNode:node_modules/normalize-path Completed in 480ms
+78 timing reifyNode:node_modules/merge2 Completed in 480ms
+79 timing reifyNode:node_modules/is-extglob Completed in 480ms
+80 timing reifyNode:node_modules/is-number Completed in 480ms
+81 timing reifyNode:node_modules/glob-parent Completed in 481ms
+82 timing reifyNode:node_modules/@types/prop-types Completed in 480ms
+83 timing reifyNode:node_modules/@swc/counter Completed in 480ms
+84 timing reifyNode:node_modules/to-regex-range Completed in 482ms
+85 timing reifyNode:node_modules/thenify-all Completed in 482ms
+86 timing reifyNode:node_modules/thenify Completed in 482ms
+87 timing reifyNode:node_modules/postcss-nested Completed in 482ms
+88 timing reifyNode:node_modules/queue-microtask Completed in 482ms
+89 timing reifyNode:node_modules/is-glob Completed in 483ms
+90 timing reifyNode:node_modules/is-binary-path Completed in 483ms
+91 timing reifyNode:node_modules/didyoumean Completed in 483ms
+92 timing reifyNode:node_modules/camelcase-css Completed in 482ms
+93 timing reifyNode:node_modules/fill-range Completed in 484ms
+94 timing reifyNode:node_modules/arg Completed in 483ms
+95 timing reifyNode:node_modules/anymatch Completed in 483ms
+96 timing reifyNode:node_modules/@next/env Completed in 483ms
+97 timing reifyNode:node_modules/util-deprecate Completed in 484ms
+98 timing reifyNode:node_modules/fast-glob/node_modules/glob-parent Completed in 484ms
+99 timing reifyNode:node_modules/chokidar/node_modules/glob-parent Completed in 483ms
+100 timing reifyNode:node_modules/pirates Completed in 485ms
+101 timing reifyNode:node_modules/lilconfig Completed in 485ms
+102 timing reifyNode:node_modules/lines-and-columns Completed in 485ms
+103 timing reifyNode:node_modules/js-tokens Completed in 485ms
+104 timing reifyNode:node_modules/@alloc/quick-lru Completed in 484ms
+105 timing reifyNode:node_modules/readdirp Completed in 486ms
+106 timing reifyNode:node_modules/picocolors Completed in 486ms
+107 timing reifyNode:node_modules/graceful-fs Completed in 486ms
+108 timing reifyNode:node_modules/binary-extensions Completed in 486ms
+109 timing reifyNode:node_modules/loose-envify Completed in 487ms
+110 timing reifyNode:node_modules/micromatch Completed in 487ms
+111 timing reifyNode:node_modules/update-browserslist-db Completed in 489ms
+112 timing reifyNode:node_modules/tinyglobby Completed in 489ms
+113 timing reifyNode:node_modules/postcss-js Completed in 489ms
+114 timing reifyNode:node_modules/object-hash Completed in 489ms
+115 timing reifyNode:node_modules/dlv Completed in 489ms
+116 timing reifyNode:node_modules/cssesc Completed in 489ms
+117 timing reifyNode:node_modules/postcss-load-config Completed in 490ms
+118 timing reifyNode:node_modules/mz Completed in 490ms
+119 timing reifyNode:node_modules/hasown Completed in 490ms
+120 timing reifyNode:node_modules/@types/react-dom Completed in 489ms
+121 timing reifyNode:node_modules/supports-preserve-symlinks-flag Completed in 491ms
+122 timing reifyNode:node_modules/node-releases Completed in 491ms
+123 timing reifyNode:node_modules/@jridgewell/resolve-uri Completed in 490ms
+124 timing reifyNode:node_modules/postcss-value-parser Completed in 492ms
+125 timing reifyNode:node_modules/escalade Completed in 492ms
+126 timing reifyNode:node_modules/commander Completed in 491ms
+127 timing reifyNode:node_modules/streamsearch Completed in 492ms
+128 timing reifyNode:node_modules/is-core-module Completed in 493ms
+129 timing reifyNode:node_modules/tinyglobby/node_modules/fdir Completed in 494ms
+130 timing reifyNode:node_modules/postcss-import Completed in 494ms
+131 timing reifyNode:node_modules/browserslist Completed in 493ms
+132 timing reifyNode:node_modules/braces Completed in 493ms
+133 timing reifyNode:node_modules/ts-interface-checker Completed in 495ms
+134 timing reifyNode:node_modules/fsevents Completed in 495ms
+135 timing reifyNode:node_modules/picomatch Completed in 496ms
+136 timing reifyNode:node_modules/function-bind Completed in 498ms
+137 timing reifyNode:node_modules/chokidar Completed in 497ms
+138 timing reifyNode:node_modules/tinyglobby/node_modules/picomatch Completed in 498ms
+139 timing reifyNode:node_modules/reusify Completed in 499ms
+140 timing reifyNode:node_modules/fastq Completed in 500ms
+141 timing reifyNode:node_modules/tslib Completed in 500ms
+142 timing reifyNode:node_modules/electron-to-chromium Completed in 501ms
+143 timing reifyNode:node_modules/@nodelib/fs.stat Completed in 501ms
+144 timing reifyNode:node_modules/es-errors Completed in 503ms
+145 timing reifyNode:node_modules/baseline-browser-mapping Completed in 506ms
+146 timing reifyNode:node_modules/scheduler Completed in 509ms
+147 timing reifyNode:node_modules/@nodelib/fs.scandir Completed in 509ms
+148 timing reifyNode:node_modules/nanoid Completed in 511ms
+149 timing reifyNode:node_modules/source-map-js Completed in 512ms
+150 timing reifyNode:node_modules/@nodelib/fs.walk Completed in 512ms
+151 timing reifyNode:node_modules/fraction.js Completed in 513ms
+152 timing reifyNode:node_modules/any-promise Completed in 512ms
+153 timing reifyNode:node_modules/@jridgewell/sourcemap-codec Completed in 513ms
+154 timing reifyNode:node_modules/react Completed in 515ms
+155 timing reifyNode:node_modules/busboy Completed in 514ms
+156 timing reifyNode:node_modules/@jridgewell/gen-mapping Completed in 515ms
+157 timing reifyNode:node_modules/@types/react Completed in 515ms
+158 timing reifyNode:node_modules/undici-types Completed in 518ms
+159 timing reifyNode:node_modules/postcss-selector-parser Completed in 523ms
+160 timing reifyNode:node_modules/@jridgewell/trace-mapping Completed in 523ms
+161 timing reifyNode:node_modules/next/node_modules/postcss Completed in 526ms
+162 timing reifyNode:node_modules/fast-glob Completed in 531ms
+163 timing reifyNode:node_modules/postcss Completed in 532ms
+164 timing reifyNode:node_modules/csstype Completed in 532ms
+165 timing reifyNode:node_modules/styled-jsx Completed in 535ms
+166 timing reifyNode:node_modules/autoprefixer Completed in 539ms
+167 timing reifyNode:node_modules/jiti Completed in 545ms
+168 timing reifyNode:node_modules/resolve Completed in 559ms
+169 timing reifyNode:node_modules/@types/node Completed in 560ms
+170 timing reifyNode:node_modules/react-dom Completed in 571ms
+171 timing reifyNode:node_modules/sucrase Completed in 575ms
+172 timing reifyNode:node_modules/@swc/helpers Completed in 610ms
+173 timing reifyNode:node_modules/tailwindcss Completed in 614ms
+174 timing reifyNode:node_modules/caniuse-lite Completed in 635ms
+175 timing reifyNode:node_modules/typescript Completed in 668ms
+176 timing reifyNode:node_modules/@next/swc-darwin-arm64 Completed in 875ms
+177 warn deprecated next@14.2.5: This version has a security vulnerability. Please upgrade to a patched version. See https://nextjs.org/blog/security-update-2025-12-11 for more details.
+178 timing reifyNode:node_modules/next Completed in 1279ms
+179 timing reify:unpack Completed in 1279ms
+180 timing reify:unretire Completed in 0ms
+181 timing build:queue Completed in 1ms
+182 timing build:link:node_modules/autoprefixer Completed in 1ms
+183 timing build:link:node_modules/baseline-browser-mapping Completed in 1ms
+184 timing build:link:node_modules/cssesc Completed in 1ms
+185 timing build:link:node_modules/nanoid Completed in 1ms
+186 timing build:link:node_modules/jiti Completed in 1ms
+187 timing build:link:node_modules/sucrase Completed in 1ms
+188 timing build:link:node_modules/next Completed in 1ms
+189 timing build:link:node_modules/loose-envify Completed in 1ms
+190 timing build:link:node_modules/typescript Completed in 1ms
+191 timing build:link:node_modules/browserslist Completed in 1ms
+192 timing build:link:node_modules/update-browserslist-db Completed in 1ms
+193 timing build:link:node_modules/resolve Completed in 1ms
+194 timing build:link:node_modules/tailwindcss Completed in 1ms
+195 timing build:link Completed in 2ms
+196 timing build:deps Completed in 3ms
+197 timing build Completed in 3ms
+198 timing reify:build Completed in 3ms
+199 timing reify:trash Completed in 1ms
+200 timing reify:save Completed in 9ms
+201 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 1331ms
+202 timing auditReport:getReport Completed in 1333ms
+203 silly audit report {
+203 silly audit report   next: [
+203 silly audit report     {
+203 silly audit report       id: 1099638,
+203 silly audit report       url: 'https://github.com/advisories/GHSA-gp8f-8m3g-qvj9',
+203 silly audit report       title: 'Next.js Cache Poisoning',
+203 silly audit report       severity: 'high',
+203 silly audit report       vulnerable_versions: '>=14.0.0 <14.2.10',
+203 silly audit report       cwe: [Array],
+203 silly audit report       cvss: [Object]
+203 silly audit report     },
+203 silly audit report     {
+203 silly audit report       id: 1100421,
+203 silly audit report       url: 'https://github.com/advisories/GHSA-g77x-44xx-532m',
+203 silly audit report       title: 'Denial of Service condition in Next.js image optimization',
+203 silly audit report       severity: 'moderate',
+203 silly audit report       vulnerable_versions: '>=10.0.0 <14.2.7',
+203 silly audit report       cwe: [Array],
+203 silly audit report       cvss: [Object]
+203 silly audit report     },
+203 silly audit report     {
+203 silly audit report       id: 1101438,
+203 silly audit report       url: 'https://github.com/advisories/GHSA-7m27-7ghc-44w9',
+203 silly audit report       title: 'Next.js Allows a Denial of Service (DoS) with Server Actions',
+203 silly audit report       severity: 'moderate',
+203 silly audit report       vulnerable_versions: '>=14.0.0 <14.2.21',
+203 silly audit report       cwe: [Array],
+203 silly audit report       cvss: [Object]
+203 silly audit report     },
+203 silly audit report     {
+203 silly audit report       id: 1105461,
+203 silly audit report       url: 'https://github.com/advisories/GHSA-3h52-269p-cp9r',
+203 silly audit report       title: 'Information exposure in Next.js dev server due to lack of origin verification',
+203 silly audit report       severity: 'low',
+203 silly audit report       vulnerable_versions: '>=13.0 <14.2.30',
+203 silly audit report       cwe: [Array],
+203 silly audit report       cvss: [Object]
+203 silly audit report     },
+203 silly audit report     {
+203 silly audit report       id: 1111391,
+203 silly audit report       url: 'https://github.com/advisories/GHSA-mwv6-3258-q52c',
+203 silly audit report       title: 'Next Vulnerable to Denial of Service with Server Components',
+203 silly audit report       severity: 'high',
+203 silly audit report       vulnerable_versions: '>=13.3.0 <14.2.34',
+203 silly audit report       cwe: [Array],
+203 silly audit report       cvss: [Object]
+203 silly audit report     },
+203 silly audit report     {
+203 silly audit report       id: 1107226,
+203 silly audit report       url: 'https://github.com/advisories/GHSA-g5qg-72qw-gw5v',
+203 silly audit report       title: 'Next.js Affected by Cache Key Confusion for Image Optimization API Routes',
+203 silly audit report       severity: 'moderate',
+203 silly audit report       vulnerable_versions: '>=0.9.9 <14.2.31',
+203 silly audit report       cwe: [Array],
+203 silly audit report       cvss: [Object]
+203 silly audit report     },
+203 silly audit report     {
+203 silly audit report       id: 1107420,
+203 silly audit report       url: 'https://github.com/advisories/GHSA-7gfc-8cq8-jh5f',
+203 silly audit report       title: 'Next.js authorization bypass vulnerability',
+203 silly audit report       severity: 'high',
+203 silly audit report       vulnerable_versions: '>=9.5.5 <14.2.15',
+203 silly audit report       cwe: [Array],
+203 silly audit report       cvss: [Object]
+203 silly audit report     },
+203 silly audit report     {
+203 silly audit report       id: 1107512,
+203 silly audit report       url: 'https://github.com/advisories/GHSA-4342-x723-ch2f',
+203 silly audit report       title: 'Next.js Improper Middleware Redirect Handling Leads to SSRF',
+203 silly audit report       severity: 'moderate',
+203 silly audit report       vulnerable_versions: '>=0.9.9 <14.2.32',
+203 silly audit report       cwe: [Array],
+203 silly audit report       cvss: [Object]
+203 silly audit report     },
+203 silly audit report     {
+203 silly audit report       id: 1107513,
+203 silly audit report       url: 'https://github.com/advisories/GHSA-xv57-4mr9-wg8v',
+203 silly audit report       title: 'Next.js Content Injection Vulnerability for Image Optimization',
+203 silly audit report       severity: 'moderate',
+203 silly audit report       vulnerable_versions: '>=0.9.9 <14.2.31',
+203 silly audit report       cwe: [Array],
+203 silly audit report       cvss: [Object]
+203 silly audit report     },
+203 silly audit report     {
+203 silly audit report       id: 1112182,
+203 silly audit report       url: 'https://github.com/advisories/GHSA-5j59-xgg2-r9c4',
+203 silly audit report       title: 'Next has a Denial of Service with Server Components - Incomplete Fix Follow-Up',
+203 silly audit report       severity: 'high',
+203 silly audit report       vulnerable_versions: '>=13.3.1-canary.0 <14.2.35',
+203 silly audit report       cwe: [Array],
+203 silly audit report       cvss: [Object]
+203 silly audit report     },
+203 silly audit report     {
+203 silly audit report       id: 1108291,
+203 silly audit report       url: 'https://github.com/advisories/GHSA-qpjv-v59x-3qc4',
+203 silly audit report       title: 'Next.js Race Condition to Cache Poisoning',
+203 silly audit report       severity: 'low',
+203 silly audit report       vulnerable_versions: '>=0.9.9 <14.2.24',
+203 silly audit report       cwe: [Array],
+203 silly audit report       cvss: [Object]
+203 silly audit report     },
+203 silly audit report     {
+203 silly audit report       id: 1112593,
+203 silly audit report       url: 'https://github.com/advisories/GHSA-9g9p-9gw9-jx7f',
+203 silly audit report       title: 'Next.js self-hosted applications vulnerable to DoS via Image Optimizer remotePatterns configuration',
+203 silly audit report       severity: 'moderate',
+203 silly audit report       vulnerable_versions: '>=10.0.0 <15.5.10',
+203 silly audit report       cwe: [Array],
+203 silly audit report       cvss: [Object]
+203 silly audit report     },
+203 silly audit report     {
+203 silly audit report       id: 1112653,
+203 silly audit report       url: 'https://github.com/advisories/GHSA-h25m-26qc-wcjf',
+203 silly audit report       title: 'Next.js HTTP request deserialization can lead to DoS when using insecure React Server Components',
+203 silly audit report       severity: 'high',
+203 silly audit report       vulnerable_versions: '>=13.0.0 <15.0.8',
+203 silly audit report       cwe: [Array],
+203 silly audit report       cvss: [Object]
+203 silly audit report     },
+203 silly audit report     {
+203 silly audit report       id: 1113689,
+203 silly audit report       url: 'https://github.com/advisories/GHSA-f82v-jwr5-mffw',
+203 silly audit report       title: 'Authorization Bypass in Next.js Middleware',
+203 silly audit report       severity: 'critical',
+203 silly audit report       vulnerable_versions: '>=14.0.0 <14.2.25',
+203 silly audit report       cwe: [Array],
+203 silly audit report       cvss: [Object]
+203 silly audit report     },
+203 silly audit report     {
+203 silly audit report       id: 1114897,
+203 silly audit report       url: 'https://github.com/advisories/GHSA-ggv3-7p47-pfv8',
+203 silly audit report       title: 'Next.js: HTTP request smuggling in rewrites',
+203 silly audit report       severity: 'moderate',
+203 silly audit report       vulnerable_versions: '>=9.5.0 <15.5.13',
+203 silly audit report       cwe: [Array],
+203 silly audit report       cvss: [Object]
+203 silly audit report     },
+203 silly audit report     {
+203 silly audit report       id: 1114940,
+203 silly audit report       url: 'https://github.com/advisories/GHSA-3x4c-7xq6-9pq8',
+203 silly audit report       title: 'Next.js: Unbounded next/image disk cache growth can exhaust storage',
+203 silly audit report       severity: 'moderate',
+203 silly audit report       vulnerable_versions: '>=10.0.0 <15.5.14',
+203 silly audit report       cwe: [Array],
+203 silly audit report       cvss: [Object]
+203 silly audit report     },
+203 silly audit report     {
+203 silly audit report       id: 1116376,
+203 silly audit report       url: 'https://github.com/advisories/GHSA-q4gf-8mx6-v5v3',
+203 silly audit report       title: 'Next.js has a Denial of Service with Server Components',
+203 silly audit report       severity: 'high',
+203 silly audit report       vulnerable_versions: '>=13.0.0 <15.5.15',
+203 silly audit report       cwe: [Array],
+203 silly audit report       cvss: [Object]
+203 silly audit report     }
+203 silly audit report   ]
+203 silly audit report }
+204 timing metavuln:cache:get:security-advisory:next:d2hMvT1neRk1OILN6KsQ2L4sjWpIe19WxzSQJivjdzJVb/hhXgpN5SXMC++Yae4yKIQkpUsP465F2rfLyKo4PA== Completed in 4ms
+205 timing metavuln:cache:get:security-advisory:next:kXDE+ksbJYUI4TFImWPb/49o4hwXXT1nqPUeSTV/SE/IB3qFFazOXmXgn5PPbKkz9ewVGi6qMNNgGfrNX4hqIg== Completed in 4ms
+206 timing metavuln:cache:get:security-advisory:next:A9m47VBQvL++V9EsVwBseCbPrOK9xk7oLIzrStyVB02IketEwhGsklFuhL1oaYPUn8YGmhlTxpFhF93K/Wfw5Q== Completed in 4ms
+207 timing metavuln:cache:get:security-advisory:next:NpdQYf+4OaOvlNiZgkhHLNCcOTe84gjeay11sdJQ2HSe2hRovddeIJqZfGwiLh+ns7klO1J2oxhVS+ou+h9gmw== Completed in 4ms
+208 timing metavuln:cache:get:security-advisory:next:WrVaG6WkSvpCYPPQKNUv2SLuXz5XL9xKn9KHPtqw/Y+V4JFUbfvGu7iPZR/4d1/dHzlII2csAkP3UXbKSPpZTA== Completed in 4ms
+209 timing metavuln:cache:get:security-advisory:next:1RRZLAEdZ/XleXHoq279ILkZMiKyW77ZwtE5QzPtyre4x1QWgVmP0i9dSfz4gJebeiXjCYB49g8nOIfNiSjcYQ== Completed in 5ms
+210 timing metavuln:cache:get:security-advisory:next:WQCkHVGQkg6zsfYbmLOI+zBNEYhu4v1g6kXs5vVSFeehybhiXOKxuSPsV71Q4mBoY+gct03Ww794KjXwXHvGWA== Completed in 5ms
+211 timing metavuln:cache:get:security-advisory:next:ItJZ7qy1iUzxbodxayiejQRfV5cCQvX0fnpMwXLDBxbVruEW2O3qtQbmcGQKdCKBR49CjNmJDt46lWVTov1sQA== Completed in 4ms
+212 timing metavuln:cache:get:security-advisory:next:+SMXIcdP7mb700j3lAUXRoUbwPUmDwsGMfkqi8EBxAInsFmBr7fDz7ceH3WCcBFoF44s9qJcAZp3YRfZSyk8qw== Completed in 5ms
+213 timing metavuln:cache:get:security-advisory:next:VmINk4sjQ5jqxRvJ2axYcaD3FqreNBMC4jAobfjDjUAn5dOOUzgsn/LLTyEYZvi7HDGR/ppGR9Jxp8UWVvHDIw== Completed in 5ms
+214 timing metavuln:cache:get:security-advisory:next:3YEnowU0F/efIZFkDoFxQZjNq2qcmakBCRjEbrgPcrnqNOUxoJgvhg+PrXGQZbW/4yvsmMJX4gbpxuAhPD8bvg== Completed in 6ms
+215 timing metavuln:cache:get:security-advisory:next:owasql2RGfaRn6gCrEIYc1sLXkl1GuxqJbyX4pwqCr7f/tVRvnWuaIoanwkbKZ9RBWsvTnyiF9QrYyjzAdBqCg== Completed in 5ms
+216 timing metavuln:cache:get:security-advisory:next:unIajp6lhtd8TlnbDyu03O9dAHAdyoPBnRJl7b7wYmHh7QTNefTOT1AH8NOkPJcV47ZUUiH1irG66Xfg+Lfo0g== Completed in 5ms
+217 timing metavuln:cache:get:security-advisory:next:3TA4O3EmeHOziCX4u9l4IBFBAPxWeQGxoijidoX+ldET6YKxjUcLFRhQVFM5X6vREfhCEhSA9T7d5fKHVz2CcA== Completed in 5ms
+218 timing metavuln:cache:get:security-advisory:next:m1juSglhJQv6nr2Qd3fhaBRO3xSWDkIwePr5Y8MKgwiMDtGjVAtSoOHMXp3f9z6nPLepu8CsJK3YosBO7hEskA== Completed in 6ms
+219 timing metavuln:cache:get:security-advisory:next:GCi2VjQ+xIankByzHe4ZXO0Uwx2FJAEb3wwNZc/B4wp4HXVgOhv8Jd02gDZ/z3OGbsWKVMoiRfJ+NReCbZIsqA== Completed in 6ms
+220 timing metavuln:cache:get:security-advisory:next:usPEHPdWuyjsh+HI2+rwEPUzXWKe09mdbdIIFpG2O1Zd2medsdvkN5wwKHxOzkpfm2FC7E54Nx/sY33UEU3C1Q== Completed in 6ms
+221 http fetch GET 200 https://registry.npmjs.org/next 302ms (cache revalidated)
+222 timing metavuln:packument:next Completed in 456ms
+223 timing metavuln:load:security-advisory:next:1099638 Completed in 23ms
+224 timing metavuln:calculate:security-advisory:next:1099638 Completed in 479ms
+225 timing metavuln:load:security-advisory:next:1100421 Completed in 21ms
+226 timing metavuln:calculate:security-advisory:next:1100421 Completed in 500ms
+227 timing metavuln:load:security-advisory:next:1101438 Completed in 17ms
+228 timing metavuln:calculate:security-advisory:next:1101438 Completed in 517ms
+229 timing metavuln:load:security-advisory:next:1105461 Completed in 19ms
+230 timing metavuln:calculate:security-advisory:next:1105461 Completed in 536ms
+231 timing metavuln:load:security-advisory:next:1111391 Completed in 19ms
+232 timing metavuln:calculate:security-advisory:next:1111391 Completed in 555ms
+233 timing metavuln:load:security-advisory:next:1107226 Completed in 20ms
+234 timing metavuln:calculate:security-advisory:next:1107226 Completed in 575ms
+235 timing metavuln:load:security-advisory:next:1107420 Completed in 19ms
+236 timing metavuln:calculate:security-advisory:next:1107420 Completed in 594ms
+237 timing metavuln:load:security-advisory:next:1107512 Completed in 20ms
+238 timing metavuln:calculate:security-advisory:next:1107512 Completed in 614ms
+239 timing metavuln:load:security-advisory:next:1107513 Completed in 20ms
+240 timing metavuln:calculate:security-advisory:next:1107513 Completed in 634ms
+241 timing metavuln:load:security-advisory:next:1112182 Completed in 17ms
+242 timing metavuln:calculate:security-advisory:next:1112182 Completed in 651ms
+243 timing metavuln:load:security-advisory:next:1108291 Completed in 18ms
+244 timing metavuln:calculate:security-advisory:next:1108291 Completed in 669ms
+245 timing metavuln:load:security-advisory:next:1112593 Completed in 20ms
+246 timing metavuln:calculate:security-advisory:next:1112593 Completed in 688ms
+247 timing metavuln:load:security-advisory:next:1112653 Completed in 18ms
+248 timing metavuln:calculate:security-advisory:next:1112653 Completed in 706ms
+249 timing metavuln:load:security-advisory:next:1113689 Completed in 18ms
+250 timing metavuln:calculate:security-advisory:next:1113689 Completed in 724ms
+251 timing metavuln:load:security-advisory:next:1114897 Completed in 19ms
+252 timing metavuln:calculate:security-advisory:next:1114897 Completed in 743ms
+253 timing metavuln:load:security-advisory:next:1114940 Completed in 20ms
+254 timing metavuln:calculate:security-advisory:next:1114940 Completed in 763ms
+255 timing metavuln:load:security-advisory:next:1116376 Completed in 18ms
+256 timing metavuln:calculate:security-advisory:next:1116376 Completed in 781ms
+257 timing auditReport:init Completed in 793ms
+258 timing reify:audit Completed in 2127ms
+259 timing reify Completed in 2154ms
+260 silly ADD node_modules/util-deprecate
+261 silly ADD node_modules/update-browserslist-db
+262 silly ADD node_modules/undici-types
+263 silly ADD node_modules/typescript
+264 silly ADD node_modules/tslib
+265 silly ADD node_modules/ts-interface-checker
+266 silly ADD node_modules/to-regex-range
+267 silly ADD node_modules/tinyglobby
+268 silly ADD node_modules/tinyglobby/node_modules/picomatch
+269 silly ADD node_modules/tinyglobby/node_modules/fdir
+270 silly ADD node_modules/thenify-all
+271 silly ADD node_modules/thenify
+272 silly ADD node_modules/tailwindcss
+273 silly ADD node_modules/supports-preserve-symlinks-flag
+274 silly ADD node_modules/sucrase
+275 silly ADD node_modules/styled-jsx
+276 silly ADD node_modules/streamsearch
+277 silly ADD node_modules/source-map-js
+278 silly ADD node_modules/scheduler
+279 silly ADD node_modules/run-parallel
+280 silly ADD node_modules/reusify
+281 silly ADD node_modules/resolve
+282 silly ADD node_modules/readdirp
+283 silly ADD node_modules/read-cache
+284 silly ADD node_modules/react-dom
+285 silly ADD node_modules/react
+286 silly ADD node_modules/queue-microtask
+287 silly ADD node_modules/postcss-value-parser
+288 silly ADD node_modules/postcss-selector-parser
+289 silly ADD node_modules/postcss-nested
+290 silly ADD node_modules/postcss-load-config
+291 silly ADD node_modules/postcss-js
+292 silly ADD node_modules/postcss-import
+293 silly ADD node_modules/postcss
+294 silly ADD node_modules/pirates
+295 silly ADD node_modules/pify
+296 silly ADD node_modules/picomatch
+297 silly ADD node_modules/picocolors
+298 silly ADD node_modules/path-parse
+299 silly ADD node_modules/object-hash
+300 silly ADD node_modules/object-assign
+301 silly ADD node_modules/normalize-path
+302 silly ADD node_modules/node-releases
+303 silly ADD node_modules/next
+304 silly ADD node_modules/next/node_modules/postcss
+305 silly ADD node_modules/nanoid
+306 silly ADD node_modules/mz
+307 silly ADD node_modules/micromatch
+308 silly ADD node_modules/merge2
+309 silly ADD node_modules/loose-envify
+310 silly ADD node_modules/lines-and-columns
+311 silly ADD node_modules/lilconfig
+312 silly ADD node_modules/js-tokens
+313 silly ADD node_modules/jiti
+314 silly ADD node_modules/is-number
+315 silly ADD node_modules/is-glob
+316 silly ADD node_modules/is-extglob
+317 silly ADD node_modules/is-core-module
+318 silly ADD node_modules/is-binary-path
+319 silly ADD node_modules/hasown
+320 silly ADD node_modules/graceful-fs
+321 silly ADD node_modules/glob-parent
+322 silly ADD node_modules/function-bind
+323 silly ADD node_modules/fsevents
+324 silly ADD node_modules/fraction.js
+325 silly ADD node_modules/fill-range
+326 silly ADD node_modules/fastq
+327 silly ADD node_modules/fast-glob
+328 silly ADD node_modules/fast-glob/node_modules/glob-parent
+329 silly ADD node_modules/escalade
+330 silly ADD node_modules/es-errors
+331 silly ADD node_modules/electron-to-chromium
+332 silly ADD node_modules/dlv
+333 silly ADD node_modules/didyoumean
+334 silly ADD node_modules/csstype
+335 silly ADD node_modules/cssesc
+336 silly ADD node_modules/commander
+337 silly ADD node_modules/client-only
+338 silly ADD node_modules/chokidar
+339 silly ADD node_modules/chokidar/node_modules/glob-parent
+340 silly ADD node_modules/caniuse-lite
+341 silly ADD node_modules/camelcase-css
+342 silly ADD node_modules/busboy
+343 silly ADD node_modules/browserslist
+344 silly ADD node_modules/braces
+345 silly ADD node_modules/binary-extensions
+346 silly ADD node_modules/baseline-browser-mapping
+347 silly ADD node_modules/autoprefixer
+348 silly ADD node_modules/arg
+349 silly ADD node_modules/anymatch
+350 silly ADD node_modules/any-promise
+351 silly ADD node_modules/@types/react-dom
+352 silly ADD node_modules/@types/react
+353 silly ADD node_modules/@types/prop-types
+354 silly ADD node_modules/@types/node
+355 silly ADD node_modules/@swc/helpers
+356 silly ADD node_modules/@swc/counter
+357 silly ADD node_modules/@nodelib/fs.walk
+358 silly ADD node_modules/@nodelib/fs.stat
+359 silly ADD node_modules/@nodelib/fs.scandir
+360 silly ADD
+361 silly ADD
+362 silly ADD
+363 silly ADD
+364 silly ADD
+365 silly ADD
+366 silly ADD
+367 silly ADD
+368 silly ADD node_modules/@next/swc-darwin-arm64
+369 silly ADD node_modules/@next/env
+370 silly ADD node_modules/@jridgewell/trace-mapping
+371 silly ADD node_modules/@jridgewell/sourcemap-codec
+372 silly ADD node_modules/@jridgewell/resolve-uri
+373 silly ADD node_modules/@jridgewell/gen-mapping
+374 silly ADD node_modules/@alloc/quick-lru
+375 timing command:install Completed in 2194ms
+376 verbose exit 0
+377 timing npm Completed in 2305ms
+378 info ok
